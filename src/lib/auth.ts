@@ -4,6 +4,7 @@ import { cookies } from "next/headers";
 import { and, eq, gt, isNull, lt, sql } from "drizzle-orm";
 import { db } from "@/db";
 import { authTokens, sessions, users } from "@/db/schema";
+import { deleteUsageEvents, logSignIn } from "@/lib/usage-log";
 
 export const SESSION_COOKIE = "mda_session";
 /** CSRF state cookie for the Google OAuth round trip. Short-lived on
@@ -109,6 +110,9 @@ export async function startSessionForEmail(email: string): Promise<{
     tokenHash: hashToken(sessionToken),
     expiresAt: new Date(Date.now() + SESSION_TTL_MS),
   });
+
+  // Shared sign-in log in Dylan's Supabase (see usage-log.ts). Never blocks sign-in.
+  await logSignIn(email, !existing);
 
   return { userId, sessionToken };
 }
@@ -252,7 +256,13 @@ export async function signOutCurrentSession() {
 
 /** Deletes the user and, by cascade, their sessions and synced data. */
 export async function deleteAccount(userId: string) {
+  const [row] = await db
+    .select({ email: users.email })
+    .from(users)
+    .where(eq(users.id, userId))
+    .limit(1);
   await db.delete(users).where(eq(users.id, userId));
+  if (row?.email) await deleteUsageEvents(row.email);
   await clearSessionCookie();
 }
 

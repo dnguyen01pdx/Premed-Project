@@ -110,7 +110,8 @@ export default function PrivacyPage() {
         <p className="mt-3 leading-relaxed text-muted">
           {SITE_NAME} runs on Vercel, which serves the site and keeps standard
           server logs, and on Neon, which hosts the database. Supabase stores
-          the page-view counts described above. If you sign in, Google confirms
+          the page-view counts described above, plus a short sign-in log if
+          you sign in. If you sign in, Google confirms
           your email address, and if you buy Pro, Stripe handles the payment.
           That is the entire list.
         </p>
@@ -160,6 +161,11 @@ export default function PrivacyPage() {
             list.
           </p>
           <p>
+            Each time you sign in, we also log a one-line record of it (your
+            email, the time, and whether it was a new account) so we can see
+            how many people use the site.
+          </p>
+          <p>
             There are no passwords. You sign in with your Google account, and
             Google confirms your email address to us; we never see your Google
             password. We store only a scrambled version of your session, so a
@@ -167,8 +173,9 @@ export default function PrivacyPage() {
           </p>
           <p>
             <strong className="text-foreground">Deleting it:</strong> the
-            account page has a delete button that removes your email and your
-            synced dashboard from our database immediately. Your browser copy
+            account page has a delete button that removes your email, your
+            synced dashboard and your sign-in log from our database
+            immediately. Your browser copy
             stays, so deleting the account does not cost you your work.
           </p>
         </div>
