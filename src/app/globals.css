@@ -496,3 +496,111 @@ main .rounded-xl.border-line.bg-surface {
     transform: none;
   }
 }
+
+/* ===========================================================================
+ * Landing page: one section per screen (Dec 10 2026)
+ *
+ * The homepage is the one page built to the tasteskill layout rules
+ * (.claude/skills/design-taste-frontend): every section is exactly one
+ * screen tall, sections are separated by a ground change or space rather
+ * than rules, and content sits on the same two left lines all the way down.
+ * Everything here is scoped to .page-full so no tool page is affected.
+ *
+ * main's own max-width and padding are cancelled only on a page that renders
+ * .page-full, which is what lets a section's ground run the full width.
+ * ======================================================================== */
+body:has(.page-full) main {
+  max-width: none;
+  padding: 0;
+}
+
+.page-full .screen {
+  min-height: calc(var(--h, 1) * 100svh);
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+  padding-top: 120px;
+  padding-bottom: 64px;
+}
+
+@media (max-width: 1023px) {
+  .page-full .screen {
+    min-height: 0;
+    padding-top: 80px;
+    padding-bottom: 72px;
+  }
+}
+
+/* The one wrap: every section, the same edges. */
+.page-full .wrap {
+  width: min(100% - 2.5rem, 1280px);
+  margin-inline: auto;
+}
+
+/* The 12-column grid, 24px gutter: every block starts on a column start and
+   ends on a column end, so the page keeps two left lines all the way down.
+   Below 1024 everything stacks to one column. */
+.page-full .cols {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  column-gap: 24px;
+}
+
+.page-full .c-text {
+  grid-column: 1 / span 5;
+}
+
+.page-full .c-vis {
+  grid-column: 7 / span 6;
+}
+
+.page-full .c-wide {
+  grid-column: 1 / span 7;
+}
+
+.page-full .c-end {
+  grid-column: 10 / span 3;
+}
+
+@media (max-width: 1023px) {
+  .page-full .cols {
+    display: block;
+  }
+
+  .page-full .cols > * + * {
+    margin-top: 2.5rem;
+  }
+}
+
+/* The hero's window rises out of a lit frame and fades into the ground at
+   the hero's foot, so the first screen never ends on a cut-off box. */
+.page-full .hero-frame {
+  -webkit-mask-image: linear-gradient(to bottom, #000 82%, transparent 100%);
+  mask-image: linear-gradient(to bottom, #000 82%, transparent 100%);
+}
+
+/* The hero enters once, on load. The global .anim-rise stays off on purpose
+   (see above): this is one element, one time, not a page of them. */
+.hero-enter {
+  animation: mda-hero-enter 0.6s cubic-bezier(0.22, 1, 0.36, 1) both;
+  animation-delay: calc(var(--i, 0) * 70ms);
+}
+
+@keyframes mda-hero-enter {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-enter {
+    animation: none !important;
+    opacity: 1 !important;
+    transform: none !important;
+  }
+}

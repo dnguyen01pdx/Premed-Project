@@ -128,7 +128,7 @@ export function SiteHeader() {
           <Logo />
         </Link>
 
-        <nav aria-label="Main" className="hidden md:block">
+        <nav aria-label="Main" className="hidden lg:block">
           <ul className="flex items-center gap-1">
             {NAV.map((item) => {
               const active =
@@ -152,7 +152,7 @@ export function SiteHeader() {
           </ul>
         </nav>
 
-        <div className="hidden items-center gap-2 md:flex">
+        <div className="hidden items-center gap-2 lg:flex">
           <a
             href={BLOG.href}
             className="nav-label px-2.5 py-1.5 text-muted hover:text-coral"
@@ -174,7 +174,7 @@ export function SiteHeader() {
           {unsaved && pathname !== ACCOUNT.href && (
             <Link
               href={saveHref}
-              className="nav-label hidden items-center gap-1.5 px-2 py-1.5 text-coral hover:underline lg:flex"
+              className="nav-label hidden items-center gap-1.5 px-2 py-1.5 text-coral hover:underline xl:flex"
             >
               <span
                 aria-hidden="true"
@@ -197,7 +197,7 @@ export function SiteHeader() {
           onClick={() => setMenuOpen((v) => !v)}
           aria-expanded={menuOpen}
           aria-controls="mobile-nav"
-          className="nav-label rounded-md border-2 border-navy-900 px-3 py-1.5 text-navy-900 hover:bg-navy-900 hover:text-white md:hidden"
+          className="nav-label rounded-md border-2 border-navy-900 px-3 py-1.5 text-navy-900 hover:bg-navy-900 hover:text-white lg:hidden"
         >
           {menuOpen ? "Close" : "Menu"}
           {unsaved && !menuOpen && (
@@ -213,7 +213,7 @@ export function SiteHeader() {
         <nav
           id="mobile-nav"
           aria-label="Main"
-          className="anim-slide border-t border-line md:hidden"
+          className="anim-slide border-t border-line lg:hidden"
         >
           <ul className="mx-auto max-w-6xl px-5 py-2">
             {NAV.map((item) => (

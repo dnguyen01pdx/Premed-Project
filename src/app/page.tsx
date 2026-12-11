@@ -1,363 +1,399 @@
 import Image from "next/image";
 import Link from "next/link";
 import { HomeSnapshot } from "@/components/HomeSnapshot";
-import { Reveal } from "@/components/Reveal";
 import { getStats, listSchools } from "@/lib/queries";
 import { TOTAL_QUESTIONS } from "@/lib/interview-questions";
 import { CycleRoute } from "@/components/CycleRoute";
 import { MedMappedPosts } from "@/components/MedMappedPosts";
-import { TopoLines } from "@/components/TopoLines";
+import { TrackerFrame } from "@/components/home/TrackerFrame";
 import {
   InterviewsPreview,
   PlannerPreview,
   PrimaryPreview,
-  SecondariesPreview,
 } from "@/components/StagePreviews";
 
 export const revalidate = 3600;
 
 /**
- * The homepage has two jobs and they belong to different people.
+ * The landing page, rebuilt Dec 10 2026 to the layout and copy rules in
+ * .claude/skills/design-taste-frontend (tasteskill 2.5.1).
  *
- * A returning applicant gets their own status first (HomeSnapshot), because
- * for them this is a headquarters, not a pitch. A first-time visitor never
- * sees that block and gets the hero instead — kept short enough to fit one
- * screen, since a scroll before the pitch even starts loses people.
+ * Kind: software.
+ * Dealt: hero `centred` (deal.mjs --type software --has ui), close `close-type`,
+ *   rhythm `dark-band`, buttons tonal, mark `ring`.
+ *   Nav and footer are NOT dealt: MD Atlas is a product people work inside,
+ *   so the page keeps the app's own SiteHeader and footer rather than a
+ *   brochure nav. Type and palette are not dealt either: AGENTS.md requires
+ *   the Med Mapped look (ink #0e3b46, denim teal, coral, Big Shoulders
+ *   Display, Archivo, DM Mono), and the blog and the app must stay in step.
  *
- * The four stages are presented as one timeline rather than a feature grid.
- * The product's argument is that these are one connected process, and a grid
- * of equal cards quietly says the opposite.
+ * The screens, one section each:
+ *   1 hero        what it is, who for, the tracker itself in the window
+ *   2 planner     the week grid, totalled by category
+ *   3 primary     the activity list with its hour counts
+ *   4 interviews  the pipeline and the unsent thank-you note
+ *   5 cycle       the dark band: where the year is right now
+ *   6 blog        three real posts from Med Mapped
+ *   7 questions   the FAQ, including the essay policy, and who built this
+ *   8 close       one heading, one line, one button
  *
- * Everything below the stages used to also cover "is this free," "where do
- * prompts come from," and "do you write essays" as full standalone sections.
- * The FAQ says the same things in less space, so it is the only place that
- * ground gets covered now.
+ * A returning applicant never reads any of it: HomeSnapshot replaces the
+ * pitch with their own status, which is why it sits above the hero.
  */
 export default async function HomePage() {
   const [stats, schools] = await Promise.all([getStats(), listSchools()]);
   const withoutPrompts = schools.length - stats.schools;
 
-  const STAGES = [
-    {
-      href: "/planner",
-      when: "Every week, all four years",
-      title: "Planner",
-      body: "Put in your classes, shifts, lab time, and volunteering once. The planner adds up your hours by category every week, so you have real numbers ready when AMCAS asks for them!",
-      cta: "Lay out my week",
-      preview: <PlannerPreview />,
-    },
-    {
-      href: "/primary",
-      when: "Sophomore year through May",
-      title: "Primary",
-      body: "Log each activity with its hours, dates, and a supervisor you can list as a contact. When you apply, write your Work & Activities entries and personal statement here, with the AMCAS character limits counted as you type.",
-      cta: "Start logging",
-      preview: <PrimaryPreview />,
-    },
-    {
-      href: "/secondaries",
-      when: "June through September",
-      title: "Secondaries",
-      body: "Add your schools and we fill in the prompts we have for each one. You can see which schools ask the same question, so you write one essay and adjust it instead of starting over each time. Such a time saver!",
-      cta: "Track secondaries",
-      preview: <SecondariesPreview />,
-    },
-    {
-      href: "/interviews",
-      when: "September through March",
-      title: "Interviews",
-      body: `Keep track of invites, dates, and formats, with a reminder for any thank-you note you haven't sent. There are also ${TOTAL_QUESTIONS} practice questions, each with a short note on what the interviewer wants to learn from your answer. You've got this!`,
-      cta: "Prep interviews",
-      preview: <InterviewsPreview />,
-    },
-  ];
-
   return (
-    <div className="space-y-20 pb-10 sm:space-y-28 sm:pb-16">
+    <div className="page-full">
       {/* Returning users see their status here instead of the pitch. */}
-      <HomeSnapshot />
+      <div className="mx-auto w-[min(100%-2.5rem,1280px)] pt-12 empty:hidden">
+        <HomeSnapshot />
+      </div>
 
-      {/* Hero. Kept short enough to fit one screen on arrival — the pitch,
-          not a scroll, is the first thing a new visitor should have to do. */}
-      <div className="space-y-5">
-        <section className="relative -mx-5 -mt-12 overflow-hidden bg-navy-900 px-5 py-12 text-white sm:mx-0 sm:-mt-4 sm:rounded-lg sm:border-2 sm:border-navy-900 sm:px-12 sm:py-16 sm:shadow-[8px_8px_0_var(--coral-pop)]">
-          <TopoLines className="pointer-events-none absolute -right-24 -top-20 h-[520px] w-[720px] text-white/[0.1]" />
-          <div className="relative grid items-center gap-12 lg:grid-cols-[minmax(0,1fr)_minmax(0,400px)] lg:gap-16">
-            <div>
-              <p className="kicker !text-coral-pop">
-                Free version · Built by a med student · Part of Med Mapped
-              </p>
-              <h1 className="mt-4 max-w-3xl text-6xl leading-[0.9] sm:text-8xl">
-                Your med school application, in one place.
-              </h1>
+      {/* ---------------------------------------------------------- hero -- */}
+      <section className="screen overflow-hidden bg-navy-900 text-white lg:h-[100svh]">
+        <div className="wrap flex min-h-0 flex-1 flex-col">
+          <div className="mx-auto max-w-[880px] text-center">
+            <p className="hero-enter kicker !text-coral-pop">
+              Free version · Part of Med Mapped
+            </p>
+            <h1
+              className="hero-enter mx-auto mt-4 max-w-[20ch] text-5xl leading-[0.95] sm:text-7xl"
+              style={{ "--i": 1 } as React.CSSProperties}
+            >
+              Application tracker for premeds
+            </h1>
+            <p
+              className="hero-enter mx-auto mt-6 max-w-[52ch] text-lg leading-relaxed text-navy-100"
+              style={{ "--i": 2 } as React.CSSProperties}
+            >
+              Log your hours from sophomore year, write Work &amp; Activities
+              against the AMCAS limits, and keep every secondary and interview
+              in one place. {stats.prompts.toLocaleString()} prompts from{" "}
+              {stats.schools} MD programs are already in it.
+            </p>
+            <div
+              className="hero-enter mt-8 flex flex-wrap justify-center gap-3"
+              style={{ "--i": 3 } as React.CSSProperties}
+            >
+              <Link
+                href="/dashboard"
+                className="lift bg-white px-7 py-3.5 text-navy-900 hover:bg-navy-50"
+              >
+                Open the dashboard
+              </Link>
+              <Link
+                href="/pricing"
+                className="lift rounded-[0.3rem] border-2 border-white/40 px-7 py-3.5 font-[family-name:var(--font-label)] text-[13px] font-medium tracking-[0.08em] text-white uppercase hover:bg-white/10"
+              >
+                See what is free
+              </Link>
+            </div>
+          </div>
 
-              <p className="mt-6 max-w-xl text-lg leading-relaxed text-navy-100">
-                Log your hours as you go, keep up with every secondary, and
-                get ready for interviews. The free version covers all of it, and you can start
-                with whichever part you need right now. Welcome aboard!
+          {/* The product itself: the school list beside the open school. */}
+          <div
+            className="hero-frame hero-enter mt-10 min-h-0 flex-1"
+            style={{ "--i": 4 } as React.CSSProperties}
+          >
+            <div className="h-full overflow-hidden">
+              <TrackerFrame />
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* ------------------------------------------------------- planner -- */}
+      <section className="screen" aria-labelledby="planner-heading">
+        <div className="wrap">
+          <div className="cols gap-y-10">
+            <div className="c-text">
+              <p className="kicker">Every week, all four years</p>
+              <h2 id="planner-heading" className="mt-3 text-4xl sm:text-5xl">
+                Your week, totalled by category
+              </h2>
+              <p className="mt-5 leading-relaxed text-muted">
+                Put in your classes, shifts, lab time and volunteering once. The planner adds the hours up by AMCAS activity type, and keeps the ones that count on an application apart from the ones that do not.
               </p>
-              <div className="mt-8 flex flex-wrap items-center gap-x-5 gap-y-3">
-                <Link
-                  href="/dashboard"
-                  className="lift rounded-full bg-white px-7 py-3.5 text-base font-semibold text-navy-900 hover:bg-navy-50"
-                >
-                  Open my dashboard
-                </Link>
-                <p className="text-sm text-navy-100">
-                  The planner and activity log work without an account!
+              <Link
+                href="/planner"
+                className="lift mt-7 inline-block rounded-md border-2 border-navy-900 bg-surface px-4 py-2 font-[family-name:var(--font-label)] text-[13px] font-medium tracking-[0.08em] text-navy-900 uppercase"
+              >
+                Lay out my week
+              </Link>
+            </div>
+            <div className="c-vis">
+              <PlannerPreview />
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* ------------------------------------------------------- primary -- */}
+      <section className="screen bg-sunken" aria-labelledby="primary-heading">
+        <div className="wrap">
+          <div className="cols gap-y-10">
+            <div className="c-text">
+              <p className="kicker">Sophomore year through May</p>
+              <h2 id="primary-heading" className="mt-3 text-4xl sm:text-5xl">
+                Activities, with their verifiers
+              </h2>
+              <p className="mt-5 leading-relaxed text-muted">
+                Log each activity with its hours, dates and a supervisor you can list as a contact. Come April, your Work &amp; Activities entries and personal statement are written here, with the character limits counted as you type.
+              </p>
+              <Link
+                href="/primary"
+                className="lift mt-7 inline-block rounded-md border-2 border-navy-900 bg-surface px-4 py-2 font-[family-name:var(--font-label)] text-[13px] font-medium tracking-[0.08em] text-navy-900 uppercase"
+              >
+                Start logging
+              </Link>
+            </div>
+            <div className="c-vis">
+              <PrimaryPreview />
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* ---------------------------------------------------- interviews -- */}
+      <section className="screen" aria-labelledby="interviews-heading">
+        <div className="wrap">
+          <div className="cols gap-y-10">
+            <div className="c-text">
+              <p className="kicker">September through March</p>
+              <h2 id="interviews-heading" className="mt-3 text-4xl sm:text-5xl">
+                Invites, dates and {TOTAL_QUESTIONS} questions
+              </h2>
+              <p className="mt-5 leading-relaxed text-muted">
+                Keep track of invites, dates and formats, with a reminder for any thank-you note still unsent. Each practice question carries a short note on what the interviewer wants to learn from the answer.
+              </p>
+              <Link
+                href="/interviews"
+                className="lift mt-7 inline-block rounded-md border-2 border-navy-900 bg-surface px-4 py-2 font-[family-name:var(--font-label)] text-[13px] font-medium tracking-[0.08em] text-navy-900 uppercase"
+              >
+                Prep interviews
+              </Link>
+            </div>
+            <div className="c-vis">
+              <InterviewsPreview />
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* --------------------------------------------- the dark band: now -- */}
+      <section
+        className="screen on-navy bg-navy-900 text-navy-100"
+        aria-labelledby="cycle-heading"
+      >
+        <div className="wrap">
+          <div className="cols gap-y-10">
+            <div className="c-text">
+              <p className="kicker">The application year</p>
+              <h2
+                id="cycle-heading"
+                className="mt-3 text-4xl text-white sm:text-5xl"
+              >
+                Where the year is right now
+              </h2>
+              <p className="mt-5 leading-relaxed">
+                The application year has four stops, and the one you are
+                standing on decides what is worth doing this month. A sophomore
+                logging hours is already in the app when their year arrives.
+              </p>
+              <Link
+                href="/secondaries"
+                className="lift mt-7 inline-block rounded-[0.3rem] border-2 border-white/40 px-4 py-2 font-[family-name:var(--font-label)] text-[13px] font-medium tracking-[0.08em] text-white uppercase hover:bg-white/10"
+              >
+                See the secondaries tracker
+              </Link>
+            </div>
+            <div className="c-vis">
+              <CycleRoute now={new Date()} />
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* ---------------------------------------------------------- blog -- */}
+      <section className="screen bg-sunken">
+        <div className="wrap">
+          <MedMappedPosts />
+        </div>
+      </section>
+
+      {/* ----------------------------------------------------- questions -- */}
+      <section className="screen" aria-labelledby="faq-heading">
+        <div className="wrap">
+          <div className="cols gap-y-8">
+            <div className="c-text">
+              <h2 id="faq-heading" className="text-4xl sm:text-5xl">
+                Questions
+              </h2>
+              {/* Who built this, as proof rather than a card of its own. */}
+              <div className="mt-8">
+                <div className="border-line h-11 w-11 overflow-hidden rounded-full border">
+                  <Image
+                    src="/img/dylan-480.webp"
+                    alt="Dylan Nguyen"
+                    width={480}
+                    height={600}
+                    className="h-full w-full object-cover"
+                  />
+                </div>
+                <p className="mt-3 max-w-[34ch] text-sm leading-relaxed text-muted">
+                  <span className="text-foreground font-semibold">
+                    Built by Dylan
+                  </span>
+                  , a medical student at Brown who wanted this when he applied.{" "}
+                  <Link
+                    href="/about"
+                    className="text-accent font-medium whitespace-nowrap underline underline-offset-4 hover:no-underline"
+                  >
+                    More
+                  </Link>
                 </p>
               </div>
             </div>
 
-            <CycleRoute now={new Date()} />
-          </div>
-        </section>
+            <div className="c-vis divide-line border-line divide-y border-y">
+              <details className="group py-5">
+                <summary className="flex cursor-pointer list-none items-center justify-between gap-4 font-medium marker:content-none [&::-webkit-details-marker]:hidden">
+                  Do you write essays for me?
+                  <span
+                    aria-hidden="true"
+                    className="shrink-0 text-lg leading-none text-muted transition-transform group-open:rotate-45"
+                  >
+                    +
+                  </span>
+                </summary>
+                <div className="mt-3 leading-relaxed text-muted">
+                  No. MD Atlas will never write or rewrite your essays, on any
+                  plan.{" "}
+                  <Link
+                    href="/how-feedback-works"
+                    className="text-accent font-medium underline underline-offset-2 hover:no-underline"
+                  >
+                    Read the full policy
+                  </Link>
+                  .
+                </div>
+              </details>
 
-        {/* Founder line: who built this and why, in Dylan's own words — not
-            marketing copy. Lives just outside the hero card, not inside it,
-            so the card itself stays short enough to fit one screen. Full
-            story lives at /about. */}
-        <div className="flex items-center gap-3 px-1">
-          <div className="h-9 w-9 shrink-0 overflow-hidden rounded-full border border-line">
-            <Image
-              src="/img/dylan-480.webp"
-              alt="Dylan Nguyen"
-              width={480}
-              height={600}
-              priority
-              className="h-full w-full object-cover"
-            />
+              <details className="group py-5">
+                <summary className="flex cursor-pointer list-none items-center justify-between gap-4 font-medium marker:content-none [&::-webkit-details-marker]:hidden">
+                  What is free, and what is Pro?
+                  <span
+                    aria-hidden="true"
+                    className="shrink-0 text-lg leading-none text-muted transition-transform group-open:rotate-45"
+                  >
+                    +
+                  </span>
+                </summary>
+                <div className="mt-3 leading-relaxed text-muted">
+                  The free version has the planner, activity log, prompt
+                  database and the secondaries and interviews trackers, with no
+                  limit on schools or essays. Pro is $20 a month or $49 for
+                  three months, and adds the full Essay Map and ranked
+                  suggestions, with feedback on drafts to come.{" "}
+                  <Link
+                    href="/pricing"
+                    className="text-accent font-medium underline underline-offset-2 hover:no-underline"
+                  >
+                    See the full breakdown
+                  </Link>
+                  .
+                </div>
+              </details>
+
+              <details className="group py-5">
+                <summary className="flex cursor-pointer list-none items-center justify-between gap-4 font-medium marker:content-none [&::-webkit-details-marker]:hidden">
+                  Where do the prompts come from?
+                  <span
+                    aria-hidden="true"
+                    className="shrink-0 text-lg leading-none text-muted transition-transform group-open:rotate-45"
+                  >
+                    +
+                  </span>
+                </summary>
+                <div className="mt-3 leading-relaxed text-muted">
+                  Mostly from prep sites and past applicants, not from the
+                  schools themselves. Each prompt shows its source and the year
+                  it was reported for, so check against your own secondary
+                  before you write. {stats.prompts.toLocaleString()} prompts
+                  cover {stats.schools} of {schools.length} programs
+                  {withoutPrompts > 0
+                    ? `; ${withoutPrompts} have none yet`
+                    : ""}
+                  .{" "}
+                  <Link
+                    href="/submit"
+                    className="text-accent font-medium underline underline-offset-2 hover:no-underline"
+                  >
+                    Send us a prompt
+                  </Link>
+                  .
+                </div>
+              </details>
+
+              <details className="group py-5">
+                <summary className="flex cursor-pointer list-none items-center justify-between gap-4 font-medium marker:content-none [&::-webkit-details-marker]:hidden">
+                  Do I need an account?
+                  <span
+                    aria-hidden="true"
+                    className="shrink-0 text-lg leading-none text-muted transition-transform group-open:rotate-45"
+                  >
+                    +
+                  </span>
+                </summary>
+                <div className="mt-3 leading-relaxed text-muted">
+                  No. Every part works without one and your work saves in this
+                  browser. Sign in with Google when you want it backed up and
+                  on another device; nothing you added gets lost when you do.
+                </div>
+              </details>
+
+              <details className="group py-5">
+                <summary className="flex cursor-pointer list-none items-center justify-between gap-4 font-medium marker:content-none [&::-webkit-details-marker]:hidden">
+                  What happens to my data after my cycle ends?
+                  <span
+                    aria-hidden="true"
+                    className="shrink-0 text-lg leading-none text-muted transition-transform group-open:rotate-45"
+                  >
+                    +
+                  </span>
+                </summary>
+                <div className="mt-3 leading-relaxed text-muted">
+                  It stays as long as you want it, and you can download
+                  everything as a spreadsheet at any time. Delete your account
+                  and the copy on the server goes right away; the copy in your
+                  browser stays until you clear it.
+                </div>
+              </details>
+            </div>
           </div>
-          <p className="max-w-xl text-sm leading-relaxed text-muted">
-            <span className="font-semibold text-foreground">
-              Built by Dylan
-            </span>
-, a medical student at Brown who wanted something
-            like this when he applied and couldn&apos;t find it.{" "}
-            <Link
-              href="/about"
-              className="whitespace-nowrap font-medium text-accent underline underline-offset-4 hover:no-underline"
-            >
-              More
-            </Link>
-          </p>
         </div>
-      </div>
-
-      {/* The three stages, as one timeline */}
-      <section aria-labelledby="stages-heading">
-        <Reveal>
-          <div className="max-w-2xl">
-            <h2
-              id="stages-heading"
-              className="text-4xl font-semibold tracking-tight sm:text-5xl"
-            >
-              What&apos;s in it
-            </h2>
-            <p className="mt-3 leading-relaxed text-muted">
-              One part for each stage of applying. They share what you
-              enter, so the hours in your planner carry over to your
-              activities. Enter it once, use it everywhere!
-            </p>
-          </div>
-        </Reveal>
-
-        {/* Plain rows split by a rule, not four identical boxes. The stages
-            are a sequence, but the order is carried by the "when" line and
-            the reading order; numbered badges added nothing. */}
-        <ol className="mt-10 divide-y divide-line border-y border-line">
-          {STAGES.map((s, i) => (
-            <li
-              key={s.title}
-              className="grid gap-8 py-12 md:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] md:gap-14 md:py-16"
-            >
-              <div>
-                <p className="kicker">
-                  Stop {String(i + 1).padStart(2, "0")} · {s.when}
-                </p>
-                <h3 className="mt-2 text-4xl sm:text-5xl">
-                  {s.title}
-                </h3>
-                <p className="mt-4 max-w-md leading-relaxed text-muted">
-                  {s.body}
-                </p>
-                <Link
-                  href={s.href}
-                  className="lift mt-6 inline-block rounded-md border-2 border-navy-900 bg-surface px-4 py-2 font-[family-name:var(--font-label)] text-[13px] font-medium uppercase tracking-[0.08em] text-navy-900"
-                >
-                  {s.cta}
-                </Link>
-              </div>
-              <div>{s.preview}</div>
-            </li>
-          ))}
-        </ol>
       </section>
 
-      <MedMappedPosts />
-
-      {/* The "yours and portable" / feedback-policy / prompt-honesty content
-          that used to live here as three separate cards was saying the same
-          things the FAQ says right below, just at greater length and with
-          more visual weight than a first-time visitor needs. Their unique
-          bits — the live prompt count and the submit-a-prompt CTA — moved
-          into the FAQ's prompts answer instead of disappearing. */}
-
-      {/* FAQ */}
-      <Reveal>
-        <section
-          aria-labelledby="faq-heading"
-          className="grid gap-8 md:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] md:gap-14"
-        >
-          <h2
-            id="faq-heading"
-            className="text-3xl font-semibold tracking-tight sm:text-4xl"
-          >
-            Questions
+      {/* --------------------------------------------------------- close -- */}
+      <section className="screen bg-navy-900 text-navy-100">
+        <div className="wrap">
+          <h2 className="max-w-[18ch] text-5xl text-white sm:text-7xl">
+            Start with whichever part you need today
           </h2>
-          <div className="divide-y divide-line border-y border-line">
-            <details className="group py-5">
-              <summary className="flex cursor-pointer list-none items-center justify-between gap-4 font-medium marker:content-none [&::-webkit-details-marker]:hidden">
-                What&apos;s free, and what&apos;s Pro?
-                <span
-                  aria-hidden="true"
-                  className="shrink-0 text-lg leading-none text-muted transition-transform group-open:rotate-45"
-                >
-                  +
-                </span>
-              </summary>
-              <div className="mt-3 leading-relaxed text-muted">
-                The free version has the planner, activity log, prompt
-                database, and the secondaries and interviews trackers, with no
-                limit on schools or essays. Pro ($20 a month or $49 for 3
-                months) adds the full Essay Map and
-                ranked suggestions, and later, feedback on your drafts.{" "}
-                <Link
-                  href="/pricing"
-                  className="font-medium text-accent underline underline-offset-2 hover:no-underline"
-                >
-                  See the full breakdown
-                </Link>
-                .
-              </div>
-            </details>
-
-            <details className="group py-5">
-              <summary className="flex cursor-pointer list-none items-center justify-between gap-4 font-medium marker:content-none [&::-webkit-details-marker]:hidden">
-                Where do the prompts come from, and how current are they?
-                <span
-                  aria-hidden="true"
-                  className="shrink-0 text-lg leading-none text-muted transition-transform group-open:rotate-45"
-                >
-                  +
-                </span>
-              </summary>
-              <div className="mt-3 leading-relaxed text-muted">
-                Mostly from prep sites and past applicants, not from the
-                schools themselves. Each prompt shows where it came from and
-                which year it was reported for. Schools change their prompts,
-                so check against your actual secondary before you write. We
-                have{" "}
-                {stats.prompts.toLocaleString()} prompts across{" "}
-                {stats.schools} of {schools.length} programs
-                {withoutPrompts > 0
-                  ? `. ${withoutPrompts} have none yet`
-                  : ""}
-                .{" "}
-                <Link
-                  href="/submit"
-                  className="font-medium text-accent underline underline-offset-2 hover:no-underline"
-                >
-                  Got a secondary? Send us the prompts
-                </Link>
-                .
-              </div>
-            </details>
-
-            <details className="group py-5">
-              <summary className="flex cursor-pointer list-none items-center justify-between gap-4 font-medium marker:content-none [&::-webkit-details-marker]:hidden">
-                Do I need an account?
-                <span
-                  aria-hidden="true"
-                  className="shrink-0 text-lg leading-none text-muted transition-transform group-open:rotate-45"
-                >
-                  +
-                </span>
-              </summary>
-              <div className="mt-3 leading-relaxed text-muted">
-                Nope! Every part works without one, and your work saves in
-                this browser. Sign in with Google whenever you want it backed
-                up and on any device. Nothing you added gets lost when you
-                do.
-              </div>
-            </details>
-            <details className="group py-5">
-              <summary className="flex cursor-pointer list-none items-center justify-between gap-4 font-medium marker:content-none [&::-webkit-details-marker]:hidden">
-                What happens to my data after my cycle ends?
-                <span
-                  aria-hidden="true"
-                  className="shrink-0 text-lg leading-none text-muted transition-transform group-open:rotate-45"
-                >
-                  +
-                </span>
-              </summary>
-              <div className="mt-3 leading-relaxed text-muted">
-                It stays as long as you want it. You can download everything
-                as a spreadsheet anytime, it&apos;s yours! If you delete your account, the
-                copy on our server is erased right away, and the copy in your
-                browser stays until you clear it.
-              </div>
-            </details>
-
-            <details className="group py-5">
-              <summary className="flex cursor-pointer list-none items-center justify-between gap-4 font-medium marker:content-none [&::-webkit-details-marker]:hidden">
-                Do you write essays for me?
-                <span
-                  aria-hidden="true"
-                  className="shrink-0 text-lg leading-none text-muted transition-transform group-open:rotate-45"
-                >
-                  +
-                </span>
-              </summary>
-              <div className="mt-3 leading-relaxed text-muted">
-                No. MD Atlas will never write or rewrite your essays, on any
-                plan.{" "}
-                <Link
-                  href="/how-feedback-works"
-                  className="font-medium text-accent underline underline-offset-2 hover:no-underline"
-                >
-                  Read the full policy
-                </Link>
-                .
-              </div>
-            </details>
-
-            <details className="group py-5">
-              <summary className="flex cursor-pointer list-none items-center justify-between gap-4 font-medium marker:content-none [&::-webkit-details-marker]:hidden">
-                Who made this?
-                <span
-                  aria-hidden="true"
-                  className="shrink-0 text-lg leading-none text-muted transition-transform group-open:rotate-45"
-                >
-                  +
-                </span>
-              </summary>
-              <div className="mt-3 leading-relaxed text-muted">
-                One person: Dylan, a first-year medical student at Brown who
-                applied in the 2025-2026 cycle and built the tracker he wanted and
-                didn&apos;t have. Hi, and good luck!{" "}
-                <Link
-                  href="/about"
-                  className="font-medium text-accent underline underline-offset-2 hover:no-underline"
-                >
-                  Read more
-                </Link>
-                .
-              </div>
-            </details>
-          </div>
-        </section>
-      </Reveal>
+          <p className="mt-6 max-w-[52ch] leading-relaxed">
+            The planner and the activity log work with no account. MD Atlas
+            never writes your essays, on any plan.
+          </p>
+          <Link
+            href="/dashboard"
+            className="lift mt-12 block bg-white px-8 py-10 text-center !text-2xl text-navy-900 hover:bg-navy-50 sm:py-14"
+          >
+            Open the dashboard
+          </Link>
+        </div>
+      </section>
     </div>
   );
 }
