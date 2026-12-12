@@ -57,6 +57,13 @@
       "when": 1792075608885,
       "tag": "0007_dusty_firedrake",
       "breakpoints": true
+    },
+    {
+      "idx": 8,
+      "version": "7",
+      "when": 1797120000000,
+      "tag": "0008_email_signups",
+      "breakpoints": true
     }
   ]
 }

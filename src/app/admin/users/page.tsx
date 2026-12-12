@@ -101,6 +101,12 @@ export default async function AdminUsersPage() {
           >
             Submissions &rarr;
           </a>
+          <a
+            href="/admin/signups"
+            className="text-accent underline underline-offset-2 hover:no-underline"
+          >
+            Email sign-ups &rarr;
+          </a>
         </nav>
       </header>
 

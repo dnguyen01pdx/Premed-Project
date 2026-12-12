@@ -4,6 +4,7 @@ import { cookies } from "next/headers";
 import { and, eq, gt, isNull, lt, sql } from "drizzle-orm";
 import { db } from "@/db";
 import { authTokens, sessions, users } from "@/db/schema";
+import { deleteSignupsForEmail } from "@/lib/signups";
 import { deleteUsageEvents, logSignIn } from "@/lib/usage-log";
 
 export const SESSION_COOKIE = "mda_session";
@@ -262,7 +263,12 @@ export async function deleteAccount(userId: string) {
     .where(eq(users.id, userId))
     .limit(1);
   await db.delete(users).where(eq(users.id, userId));
-  if (row?.email) await deleteUsageEvents(row.email);
+  if (row?.email) {
+    await deleteUsageEvents(row.email);
+    // "Delete my email" means every copy, including any school-prompt
+    // notifications they asked for without thinking of it as an account.
+    await deleteSignupsForEmail(row.email);
+  }
   await clearSessionCookie();
 }
 

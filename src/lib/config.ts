@@ -6,6 +6,11 @@
  */
 export const CURRENT_CYCLE = "2026-2027";
 
+/** The cycle after CURRENT_CYCLE, e.g. "2027-2028". Derived, never hand-set. */
+export const NEXT_CYCLE = CURRENT_CYCLE.split("-")
+  .map((y) => Number(y) + 1)
+  .join("-");
+
 /**
  * Prompts from cycles older than this are hidden on /prompts unless the
  * visitor asks for them. Schools rewrite secondaries often enough that text

@@ -214,6 +214,41 @@ export const promptSubmissions = pgTable(
   ],
 );
 
+/**
+ * "Email me when this school's next-cycle prompts are in."
+ *
+ * One row per (email, school, cycle). This is deliberately not an account:
+ * someone reading a school page in December can ask for one email in June
+ * without signing in. It is the only mailing list the site keeps, and what a
+ * row is used for is spelled out on /privacy; change that page first if this
+ * ever sends anything else.
+ */
+export const emailSignups = pgTable(
+  "email_signups",
+  {
+    id: text("id").primaryKey().$defaultFn(createId),
+    /** Stored lowercased. */
+    email: text("email").notNull(),
+    schoolSlug: text("school_slug").notNull(),
+    /** The cycle they are waiting for, e.g. "2027-2028". */
+    cycleYear: text("cycle_year").notNull(),
+    /** Salted hash of the submitter IP, for rate limiting only. */
+    submitterHash: text("submitter_hash"),
+    createdAt: timestamp("created_at", { withTimezone: true })
+      .notNull()
+      .defaultNow(),
+  },
+  (t) => [
+    uniqueIndex("email_signups_email_school_cycle_idx").on(
+      t.email,
+      t.schoolSlug,
+      t.cycleYear,
+    ),
+    index("email_signups_school_idx").on(t.schoolSlug),
+    index("email_signups_hash_idx").on(t.submitterHash),
+  ],
+);
+
 /* ---------------------------------------------------------------------------
  * Accounts.
  *

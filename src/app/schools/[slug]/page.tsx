@@ -1,8 +1,9 @@
 import Link from "next/link";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
+import { NotifyForm } from "@/components/NotifyForm";
 import { PromptCard } from "@/components/PromptCard";
-import { CURRENT_CYCLE, PUBLIC_URL, SITE_NAME } from "@/lib/config";
+import { CURRENT_CYCLE, NEXT_CYCLE, PUBLIC_URL, SITE_NAME } from "@/lib/config";
 import {
   getOverlapGroups,
   getSchoolBySlug,
@@ -350,6 +351,28 @@ export default async function SchoolPage({
           </div>
         </section>
       ))}
+
+      {/* The only place the site asks for an email without an account. The
+          promise is printed in NotifyForm and repeated on /privacy. */}
+      <section className="rounded-xl border border-line bg-surface p-5 sm:p-6">
+        <h2 className="text-lg font-semibold tracking-tight">
+          {latest
+            ? `Applying in the ${NEXT_CYCLE} cycle?`
+            : `Want ${shortName}'s prompts when we get them?`}
+        </h2>
+        <p className="mt-2 mb-4 max-w-2xl text-sm leading-relaxed text-muted">
+          Schools often change their secondary from one year to the next.
+          Leave your email and we&apos;ll tell you when {shortName}&apos;s{" "}
+          {NEXT_CYCLE} prompts are on this page.
+        </p>
+        <div className="max-w-xl">
+          <NotifyForm
+            schoolSlug={school.slug}
+            schoolName={shortName}
+            cycle={NEXT_CYCLE}
+          />
+        </div>
+      </section>
 
       {sharedTypes.length > 0 && (
         <section className="rounded-xl border border-line bg-surface p-5 sm:p-6">

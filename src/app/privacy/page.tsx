@@ -66,9 +66,24 @@ export default function PrivacyPage() {
           </div>
 
           <div>
+            <h3 className="font-semibold">
+              If you ask for an email about a school
+            </h3>
+            <p className="mt-1.5 leading-relaxed text-muted">
+              School pages have an optional box: leave your email and we tell
+              you when that school&apos;s prompts for the next cycle are added.
+              We store the email, which school it was for, and which cycle. We
+              use it to send you that one email about that school and nothing
+              else. It is never published or sold, and you do not need an
+              account to use it.
+            </p>
+          </div>
+
+          <div>
             <h3 className="font-semibold">A one-way hash of your IP address</h3>
             <p className="mt-1.5 leading-relaxed text-muted">
-              When you submit a prompt, we take your IP address, mix it with a
+              When you submit a prompt or ask for a school email, we take your
+              IP address, mix it with a
               secret value, and store the scrambled result. This lets us notice
               if one source floods the form with spam. The scrambling only works
               in one direction: the stored value cannot be turned back into your
@@ -138,6 +153,18 @@ export default function PrivacyPage() {
             and say which one, and it gets deleted. You do not have to explain
             why.
           </p>
+          <p>
+            <strong className="text-foreground">A school email request:</strong>{" "}
+            email{" "}
+            <a
+              href={`mailto:${CONTACT_EMAIL}`}
+              className="text-accent underline underline-offset-2 hover:no-underline"
+            >
+              {CONTACT_EMAIL}
+            </a>{" "}
+            from that address and it is removed. Deleting your account also
+            removes any requests made with the same email.
+          </p>
         </div>
       </section>
 
@@ -157,8 +184,9 @@ export default function PrivacyPage() {
             activities and hours, your personal statement, letters, and your
             weekly planner. We
             use your email to identify your account and to tell you when essay
-            feedback launches. We do not sell it, and there is no other mailing
-            list.
+            feedback launches. We do not sell it. The only other list is the
+            school email described above, and you are on it only if you asked
+            to be.
           </p>
           <p>
             Each time you sign in, we also log a one-line record of it (your
@@ -206,7 +234,7 @@ export default function PrivacyPage() {
           and a human will actually read it.
         </p>
         <p className="mt-4 text-sm text-muted">
-          Last updated: August 2026. Changes get noted here rather than applied
+          Last updated: December 2026. Changes get noted here rather than applied
           quietly.
         </p>
       </section>
