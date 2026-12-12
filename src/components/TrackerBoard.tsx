@@ -1,6 +1,12 @@
 "use client";
 
-import { useMemo, useRef, useState, useSyncExternalStore } from "react";
+import {
+  useEffect,
+  useMemo,
+  useRef,
+  useState,
+  useSyncExternalStore,
+} from "react";
 import { EssayMapPanel } from "./EssayMapPanel";
 import { InterviewBoard } from "./InterviewBoard";
 import { MyOverlap } from "./MyOverlap";
@@ -106,6 +112,37 @@ export function TrackerBoard({
   function update(next: TrackerState) {
     setStorageOk(commitTracker(next));
   }
+
+  // Deep link from a school page: /secondaries?add=<slug> adds that school
+  // once. The param is dropped from the address right away so a refresh, a
+  // bookmark or a shared link never adds it again, and a school that is
+  // already tracked (or a slug we do not know) is left alone.
+  useEffect(() => {
+    if (!hydrated) return;
+    const params = new URLSearchParams(window.location.search);
+    const slug = params.get("add");
+    if (!slug) return;
+
+    params.delete("add");
+    const rest = params.toString();
+    window.history.replaceState(
+      null,
+      "",
+      window.location.pathname + (rest ? `?${rest}` : ""),
+    );
+
+    const school = schools.find((s) => s.slug === slug);
+    const current = getTrackerSnapshot();
+    if (!school || current.schools.some((s) => s.slug === slug)) return;
+
+    commitTracker({
+      ...current,
+      schools: [
+        ...current.schools,
+        { slug: school.slug, name: school.name, status: "not_started", essays: [] },
+      ],
+    });
+  }, [hydrated, schools]);
 
   const tracked = state.schools;
   const trackedSlugs = useMemo(

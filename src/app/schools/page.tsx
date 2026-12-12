@@ -6,9 +6,10 @@ import { listSchools } from "@/lib/queries";
 export const revalidate = 3600;
 
 export const metadata: Metadata = {
-  title: "All US MD schools",
+  title: "Medical school secondary essay prompts by school",
   description:
-    "Every accredited US MD program, with secondary essay prompts where we have them and an honest note where we do not.",
+    "Secondary essay prompts for every accredited US MD program, school by school, with word and character limits where we have them and an honest note where we do not.",
+  alternates: { canonical: "/schools" },
 };
 
 const STATE_NAMES: Record<string, string> = {
@@ -42,11 +43,12 @@ export default async function SchoolsPage() {
     <div className="space-y-10">
       <header>
         <h1 className="text-3xl font-semibold tracking-tight">
-          All US MD schools
+          Secondary essay prompts by school
         </h1>
         <p className="mt-3 max-w-2xl leading-relaxed text-muted">
           Every accredited MD-granting program in the United States and Puerto
-          Rico. {withPrompts} have prompts on file so far; the rest are listed
+          Rico. Pick a school to read its secondary essay prompts.{" "}
+          {withPrompts} have prompts on file so far; the rest are listed
           so you can find them, and their pages say plainly that we do not have
           their prompts yet.
         </p>

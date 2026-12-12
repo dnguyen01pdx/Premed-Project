@@ -148,6 +148,11 @@ export default function RootLayout({
                       </Link>
                     </li>
                     <li>
+                      <Link href="/schools" className="hover:text-white">
+                        Prompts by school
+                      </Link>
+                    </li>
+                    <li>
                       <Link href="/submit" className="hover:text-white">
                         Submit a prompt
                       </Link>
