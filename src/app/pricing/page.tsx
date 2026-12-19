@@ -3,7 +3,7 @@ import type { Metadata } from "next";
 import { Reveal } from "@/components/Reveal";
 import { TopoLines } from "@/components/TopoLines";
 import { getCurrentUser } from "@/lib/auth";
-import { SITE_NAME } from "@/lib/config";
+import { ETSY_TRACKER, SITE_NAME } from "@/lib/config";
 import { FREE_PREVIEW_LIMIT } from "@/lib/entitlements";
 import { isPlanAvailable, isStripeConfigured, type Plan } from "@/lib/stripe";
 
@@ -321,6 +321,31 @@ export default async function PricingPage({
               </tbody>
             </table>
           </div>
+        </section>
+      </Reveal>
+
+      <Reveal>
+        <section aria-labelledby="sheet-heading">
+          <p className="kicker">Offline option</p>
+          <h2 id="sheet-heading" className="mt-2 text-4xl sm:text-5xl">
+            Prefer a spreadsheet?
+          </h2>
+          <p className="mt-3 max-w-2xl leading-relaxed text-muted">
+            The tracker also comes as one Excel and Google Sheets file: school
+            list, AMCAS and AACOMAS cost calculator, secondaries, interviews
+            and offer comparison. It is a one-time {ETSY_TRACKER.price}{" "}
+            download from the Med Mapped Etsy shop, separate from Pro, and
+            everything on this site stays free either way.
+          </p>
+          <p className="mt-5">
+            <a
+              href={ETSY_TRACKER.url}
+              className="font-semibold text-accent underline underline-offset-4 hover:no-underline"
+            >
+              See the spreadsheet on Etsy{" "}
+              <span aria-hidden="true">&#8599;</span>
+            </a>
+          </p>
         </section>
       </Reveal>
     </div>

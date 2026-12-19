@@ -63,6 +63,18 @@ export const MED_MAPPED = {
 };
 
 /**
+ * The offline spreadsheet version of the tracker, sold in the Med Mapped
+ * Etsy shop. Linked from the footer and the bottom of /pricing only: it is
+ * an alternative for people who want a file, not something to advertise on
+ * every page. Change the price here if the listing's price changes.
+ */
+export const ETSY_TRACKER = {
+  url: "https://www.etsy.com/listing/4598156444",
+  shopUrl: "https://www.etsy.com/shop/MedMapped",
+  price: "$14",
+};
+
+/**
  * Cookie-free page-view counter shared with the Med Mapped blog, logged to
  * Dylan's Supabase project. The key is Supabase's public publishable key:
  * row-level security lets it insert rows and nothing else, so it is safe in

@@ -9,7 +9,7 @@ import "./globals.css";
 import { CompassMark } from "@/components/Logo";
 import { PageViews } from "@/components/PageViews";
 import { SiteHeader } from "@/components/SiteHeader";
-import { MED_MAPPED, PUBLIC_URL, SITE_NAME, SITE_TAGLINE } from "@/lib/config";
+import { ETSY_TRACKER, MED_MAPPED, PUBLIC_URL, SITE_NAME, SITE_TAGLINE } from "@/lib/config";
 
 export const metadata: Metadata = {
   metadataBase: new URL(PUBLIC_URL),
@@ -197,6 +197,11 @@ export default function RootLayout({
                         className="hover:text-white"
                       >
                         Med school life
+                      </a>
+                    </li>
+                    <li>
+                      <a href={ETSY_TRACKER.url} className="hover:text-white">
+                        Spreadsheet tracker (Etsy)
                       </a>
                     </li>
                   </ul>
