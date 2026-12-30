@@ -731,7 +731,7 @@ function WeekView({
                         {event.title}
                       </span>
                       {h > 34 && (
-                        <span className="block truncate text-[11px] leading-tight opacity-80">
+                        <span className="block truncate text-[11px] leading-tight">
                           {fmtTime(event.startTime)}
                           {event.location ? `, ${event.location}` : ""}
                         </span>

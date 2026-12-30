@@ -51,7 +51,7 @@ export function InterviewBoard({
       <section className="rounded-2xl border border-dashed border-line-strong bg-surface p-8 text-center">
         <h2 className="font-semibold">No schools yet</h2>
         <p className="mx-auto mt-2 max-w-md text-sm leading-relaxed text-muted">
-          Add the schools you applied to on the My Schools tab. Once an invite
+          Add the schools you applied to on the Secondaries page. Once an invite
           arrives, you can track it here.
         </p>
       </section>

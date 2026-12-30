@@ -10,7 +10,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     listPromptTypes(),
   ]);
 
-  const staticRoutes = ["", "/prompts", "/schools", "/how-feedback-works"].map(
+  const staticRoutes = ["", "/prompts", "/schools", "/how-feedback-works", "/pricing", "/about", "/privacy", "/terms"].map(
     (path) => ({
       url: `${PUBLIC_URL}${path}`,
       changeFrequency: "weekly" as const,

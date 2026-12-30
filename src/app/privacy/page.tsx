@@ -32,9 +32,9 @@ export default function PrivacyPage() {
           Your tracker is not on our servers
         </h2>
         <p className="mt-2 leading-relaxed">
-          Everything on the My Schools page (which schools you applied to, your
+          Everything on the Secondaries page (which schools you applied to, your
           essays, their statuses, your deadlines, your notes) is saved in your
-          own browser using local storage. It is never transmitted to us. We
+          own browser using local storage. Unless you choose to sign in, it is never transmitted to us. We
           could not show you your own list if you asked us to, because we do not
           have it.
         </p>
@@ -99,7 +99,7 @@ export default function PrivacyPage() {
               (like /secondaries, never anything you typed into it), the
               website that linked you here by domain only (like pinterest.com),
               any utm_ tags on the link, whether the screen is phone, tablet or
-              desktop sized, and the time. No cookies, no IP address, no
+              desktop sized, and the time. No cookies, no stored IP address, no
               browser fingerprint, nothing that ties one visit to another or to
               you. We only ever look at totals. A content blocker stops the
               count, and the site works exactly the same.
@@ -110,8 +110,10 @@ export default function PrivacyPage() {
             <h3 className="font-semibold">Nothing else</h3>
             <p className="mt-1.5 leading-relaxed text-muted">
               No advertising trackers. No third-party analytics scripts. The
-              only cookie we set for visitors is the one that keeps you signed
-              in, and only if you sign in. We do not use your submissions or
+              only cookie we keep for visitors is the one that keeps you signed
+              in, and only if you sign in (it lasts 60 days). Signing in with
+              Google also sets two short-lived cookies that expire within ten
+              minutes. None of them track you, so there is no cookie banner. We do not use your submissions or
               your dashboard to train anything.
             </p>
           </div>
@@ -127,7 +129,10 @@ export default function PrivacyPage() {
           server logs, and on Neon, which hosts the database. Supabase stores
           the page-view counts described above, plus a short sign-in log if
           you sign in. If you sign in, Google confirms
-          your email address, and if you buy Pro, Stripe handles the payment.
+          your email address. If you buy Pro, Stripe handles the payment: we
+          send Stripe your email, and we keep your plan, its end date and
+          Stripe&apos;s reference to your purchase. Your card details stay
+          with Stripe.
           That is the entire list.
         </p>
       </section>
@@ -139,8 +144,9 @@ export default function PrivacyPage() {
         <div className="mt-3 space-y-3 leading-relaxed text-muted">
           <p>
             <strong className="text-foreground">Your tracker:</strong> the Clear
-            Everything button on the My Schools page wipes it immediately. It is
-            your browser, so it is genuinely gone.
+            Everything button on the Secondaries page wipes it immediately, and
+            Clear local data on the account page wipes the planner, activities
+            and prep notes too. It is your browser, so it is genuinely gone.
           </p>
           <p>
             <strong className="text-foreground">A submission:</strong> email{" "}
@@ -184,7 +190,8 @@ export default function PrivacyPage() {
             activities and hours, your personal statement, letters, and your
             weekly planner. We
             use your email to identify your account and to tell you when essay
-            feedback launches. We do not sell it. The only other list is the
+            feedback launches (one email, and you can reply to opt out of it at
+            any time). We do not sell it. The only other list is the
             school email described above, and you are on it only if you asked
             to be.
           </p>

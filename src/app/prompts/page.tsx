@@ -19,7 +19,7 @@ import {
 export const metadata: Metadata = {
   title: "Browse secondary essay prompts",
   description:
-    "Search every US MD secondary essay prompt by school, prompt type, and word or character limit.",
+    "Search the US MD secondary essay prompts we have on file by school, prompt type, and word or character limit.",
 };
 
 // Show a screenful, then grow on request. Loading every prompt at once made

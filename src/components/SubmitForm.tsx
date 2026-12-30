@@ -289,6 +289,9 @@ export function SubmitForm({
         >
           {sending ? "Sending..." : "Send prompt"}
         </button>
+        <Link href="/privacy" className="text-sm text-muted underline underline-offset-2 hover:no-underline">
+          How we handle what you send
+        </Link>
         <Link href="/prompts" className="text-sm text-accent hover:underline">
           Back to prompts
         </Link>

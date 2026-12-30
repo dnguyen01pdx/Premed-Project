@@ -243,6 +243,7 @@ export function PrepBank() {
           <input
             ref={importRef}
             type="file"
+            aria-label="Import backup file"
             accept="application/json,.json"
             className="sr-only"
             onChange={(e) => {

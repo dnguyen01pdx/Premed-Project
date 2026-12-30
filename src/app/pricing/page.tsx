@@ -3,7 +3,7 @@ import type { Metadata } from "next";
 import { Reveal } from "@/components/Reveal";
 import { TopoLines } from "@/components/TopoLines";
 import { getCurrentUser } from "@/lib/auth";
-import { ETSY_TRACKER, SITE_NAME } from "@/lib/config";
+import { CONTACT_EMAIL, ETSY_TRACKER, SITE_NAME } from "@/lib/config";
 import { FREE_PREVIEW_LIMIT } from "@/lib/entitlements";
 import { isPlanAvailable, isStripeConfigured, type Plan } from "@/lib/stripe";
 
@@ -99,7 +99,7 @@ export default async function PricingPage({
       <section className="relative -mx-5 -mt-12 overflow-hidden bg-navy-900 px-5 py-12 text-white sm:mx-0 sm:-mt-4 sm:rounded-lg sm:border-2 sm:border-navy-900 sm:px-12 sm:py-16 sm:shadow-[8px_8px_0_var(--coral-pop)]">
         <TopoLines className="pointer-events-none absolute -right-24 -top-20 h-[520px] w-[720px] text-white/[0.1]" />
         <div className="relative max-w-3xl">
-          <p className="kicker !text-coral-pop">Pricing · Free version + Pro</p>
+          <p className="kicker !text-[#ff8a78]">Pricing · Free version + Pro</p>
           <h1 className="mt-4 text-6xl leading-[0.9] sm:text-8xl">
             Free to track. Pro to go deeper.
           </h1>
@@ -272,7 +272,21 @@ export default async function PricingPage({
               </p>
             )}
             <p className="mt-3 text-sm text-muted">
-              Full refund within 14 days of buying, no questions asked.
+              Full refund within 14 days of buying, no questions asked: email{" "}
+              <a
+                href={`mailto:${CONTACT_EMAIL}`}
+                className="underline underline-offset-2 hover:no-underline"
+              >
+                {CONTACT_EMAIL}
+              </a>
+              . By buying you agree to the{" "}
+              <Link
+                href="/terms"
+                className="underline underline-offset-2 hover:no-underline"
+              >
+                terms
+              </Link>
+              .
             </p>
           </div>
         </section>

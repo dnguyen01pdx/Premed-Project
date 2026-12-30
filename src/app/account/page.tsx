@@ -175,6 +175,12 @@ export default async function AccountPage({
                   className="text-accent underline underline-offset-2 hover:no-underline"
                 >
                   Privacy
+                </Link>{" · "}
+                <Link
+                  href="/terms"
+                  className="text-accent underline underline-offset-2 hover:no-underline"
+                >
+                  Terms
                 </Link>
               </p>
             </div>
@@ -267,6 +273,12 @@ export default async function AccountPage({
                     Manage or cancel subscription
                   </a>
                 )}
+                <p className="mt-3 text-xs leading-relaxed text-muted">
+                  Full refund within 14 days of buying: email {CONTACT_EMAIL}.{" "}
+                  <Link href="/terms" className="underline underline-offset-2 hover:no-underline">
+                    Terms
+                  </Link>
+                </p>
               </>
             ) : (
               <>

@@ -9,7 +9,7 @@ import "./globals.css";
 import { CompassMark } from "@/components/Logo";
 import { PageViews } from "@/components/PageViews";
 import { SiteHeader } from "@/components/SiteHeader";
-import { ETSY_TRACKER, MED_MAPPED, PUBLIC_URL, SITE_NAME, SITE_TAGLINE } from "@/lib/config";
+import { CONTACT_EMAIL, ETSY_TRACKER, MED_MAPPED, PUBLIC_URL, SITE_NAME, SITE_TAGLINE } from "@/lib/config";
 
 export const metadata: Metadata = {
   metadataBase: new URL(PUBLIC_URL),
@@ -227,6 +227,11 @@ export default function RootLayout({
                         Contact
                       </Link>
                     </li>
+                    <li>
+                      <Link href="/terms" className="hover:text-white">
+                        Terms
+                      </Link>
+                    </li>
                   </ul>
                 </nav>
               </div>
@@ -240,7 +245,8 @@ export default function RootLayout({
                 against the school&apos;s own application before you write.
               </p>
               <p>
-                &copy; {new Date().getFullYear()} {SITE_NAME}
+                &copy; {new Date().getFullYear()} {SITE_NAME}. Operated by Dylan Nguyen,
+                Providence, RI, USA. {CONTACT_EMAIL}
               </p>
             </div>
           </div>

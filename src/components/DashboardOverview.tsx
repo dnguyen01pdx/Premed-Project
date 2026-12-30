@@ -346,7 +346,7 @@ export function DashboardOverview() {
           <TopoLines className="pointer-events-none absolute -right-24 -top-20 h-[520px] w-[720px] text-white/[0.08]" />
           <div className="relative grid items-center gap-10 lg:grid-cols-[minmax(0,1fr)_minmax(0,380px)]">
             <div>
-              <p className="kicker !text-coral-pop">Welcome aboard!</p>
+              <p className="kicker !text-[#ff8a78]">Welcome aboard!</p>
               <h2 className="mt-3 text-5xl leading-[0.9] sm:text-6xl">
                 Start wherever you are.
               </h2>

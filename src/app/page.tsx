@@ -84,7 +84,7 @@ export default async function HomePage() {
           <TopoLines className="pointer-events-none absolute -right-24 -top-20 h-[520px] w-[720px] text-white/[0.1]" />
           <div className="relative grid items-center gap-12 lg:grid-cols-[minmax(0,1fr)_minmax(0,400px)] lg:gap-16">
             <div>
-              <p className="kicker !text-coral-pop">
+              <p className="kicker !text-[#ff8a78]">
                 Free version · Built by a med student · Part of Med Mapped
               </p>
               <h1 className="mt-4 max-w-3xl text-6xl leading-[0.9] sm:text-8xl">
@@ -138,7 +138,7 @@ export default async function HomePage() {
               href="/about"
               className="whitespace-nowrap font-medium text-accent underline underline-offset-4 hover:no-underline"
             >
-              More
+              More about Dylan
             </Link>
           </p>
         </div>
@@ -350,7 +350,7 @@ export default async function HomePage() {
                   href="/about"
                   className="font-medium text-accent underline underline-offset-2 hover:no-underline"
                 >
-                  Read more
+                  Read more about Dylan
                 </Link>
                 .
               </div>

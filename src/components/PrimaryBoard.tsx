@@ -226,6 +226,7 @@ export function PrimaryBoard() {
             the count updates as you type.
           </p>
           <textarea
+            aria-label="Personal statement draft"
             value={state.personalStatement}
             onChange={(e) =>
               update({ ...state, personalStatement: e.target.value })
@@ -278,6 +279,7 @@ export function PrimaryBoard() {
                   <div className="flex flex-wrap items-start justify-between gap-3">
                     <div className="min-w-0 flex-1">
                       <input
+                        aria-label="Letter writer name"
                         value={l.name}
                         onChange={(e) =>
                           patchLetter(l.id, { name: e.target.value })
