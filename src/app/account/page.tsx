@@ -274,7 +274,11 @@ export default async function AccountPage({
                   </a>
                 )}
                 <p className="mt-3 text-xs leading-relaxed text-muted">
-                  Full refund within 14 days of buying: email {CONTACT_EMAIL}.{" "}
+                  If you paid for Pro: full refund within 14 days of buying. Email{" "}
+                  <a href={`mailto:${CONTACT_EMAIL}`} className="underline underline-offset-2 hover:no-underline">
+                    {CONTACT_EMAIL}
+                  </a>
+                  .{" "}
                   <Link href="/terms" className="underline underline-offset-2 hover:no-underline">
                     Terms
                   </Link>

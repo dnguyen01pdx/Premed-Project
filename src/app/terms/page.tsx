@@ -21,8 +21,9 @@ export default function TermsPage() {
       <header>
         <h1 className="text-4xl font-semibold tracking-tight">Terms</h1>
         <p className="mt-4 text-lg leading-relaxed text-muted">
-          The short version: {SITE_NAME} is a free organizer for your medical
-          school application, built and run by one med student. It is a tool,
+          The short version: {SITE_NAME} is an organizer for your medical
+          school application, with a free version and an optional paid Pro
+          tier, built and run by one med student. It is a tool,
           not an advisor, and it cannot promise you an outcome. By using the
           site you agree to the terms below.
         </p>

@@ -34,7 +34,7 @@ export default function PrivacyPage() {
         <p className="mt-2 leading-relaxed">
           Everything on the Secondaries page (which schools you applied to, your
           essays, their statuses, your deadlines, your notes) is saved in your
-          own browser using local storage. Unless you choose to sign in, it is never transmitted to us. We
+          own browser using local storage. Unless you choose to sign in, it is never transmitted to us. Without an account, we
           could not show you your own list if you asked us to, because we do not
           have it.
         </p>
@@ -112,7 +112,7 @@ export default function PrivacyPage() {
               No advertising trackers. No third-party analytics scripts. The
               only cookie we keep for visitors is the one that keeps you signed
               in, and only if you sign in (it lasts 60 days). Signing in with
-              Google also sets two short-lived cookies that expire within ten
+              Google also sets one or two short-lived cookies that expire within ten
               minutes. None of them track you, so there is no cookie banner. We do not use your submissions or
               your dashboard to train anything.
             </p>
@@ -130,7 +130,7 @@ export default function PrivacyPage() {
           the page-view counts described above, plus a short sign-in log if
           you sign in. If you sign in, Google confirms
           your email address. If you buy Pro, Stripe handles the payment: we
-          send Stripe your email, and we keep your plan, its end date and
+          send Stripe your email and an internal account id, and we keep your plan, its end date and
           Stripe&apos;s reference to your purchase. Your card details stay
           with Stripe.
           That is the entire list.
@@ -146,7 +146,9 @@ export default function PrivacyPage() {
             <strong className="text-foreground">Your tracker:</strong> the Clear
             Everything button on the Secondaries page wipes it immediately, and
             Clear local data on the account page wipes the planner, activities
-            and prep notes too. It is your browser, so it is genuinely gone.
+            and prep notes too. It is your browser, so it is genuinely gone. If
+            you are signed in, the synced copy stays until you delete your
+            account (below).
           </p>
           <p>
             <strong className="text-foreground">A submission:</strong> email{" "}
